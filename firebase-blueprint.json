@@ -1,0 +1,308 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Registered administrator UID entry",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authorized team member profile",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "vendedor", "almacen"] },
+        "activo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "activo", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Steel product category",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nombre": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "descripcion": { "type": "string", "maxLength": 300 },
+        "imagenUrl": { "type": "string", "maxLength": 500 },
+        "orden": { "type": "integer" },
+        "activo": { "type": "boolean" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "nombre", "slug", "orden", "activo", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Steel catalog product",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nombre": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "categoriaId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoriaNombre": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "calibre": { "type": "string", "maxLength": 40 },
+        "medida": { "type": "string", "maxLength": 80 },
+        "medidasDisponibles": { "type": "array", "maxLength": 15 },
+        "unidad": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "precioReferencia": { "type": "number" },
+        "hasReferencePrice": { "type": "boolean" },
+        "descripcion": { "type": "string", "maxLength": 400 },
+        "imagenUrl": { "type": "string", "maxLength": 500 },
+        "activo": { "type": "boolean" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "nombre", "categoriaId", "categoriaNombre", "calibre", "medida", "unidad", "precioReferencia", "hasReferencePrice", "activo", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Client": {
+      "title": "Client",
+      "description": "Customer record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nombre": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "telefono": { "type": "string", "maxLength": 40 },
+        "correo": { "type": "string", "maxLength": 160 },
+        "rfc": { "type": "string", "maxLength": 30 },
+        "direccionEntrega": { "type": "string", "maxLength": 400 },
+        "notas": { "type": "string", "maxLength": 500 },
+        "activo": { "type": "boolean" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "nombre", "telefono", "direccionEntrega", "activo", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Seller": {
+      "title": "Seller",
+      "description": "Sales representative record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nombre": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "telefono": { "type": "string", "maxLength": 40 },
+        "zona": { "type": "string", "maxLength": 120 },
+        "activo": { "type": "boolean" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "nombre", "activo", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Employee": {
+      "title": "Employee",
+      "description": "Warehouse and delivery personnel record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "nombre": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "rol": { "type": "string", "enum": ["Surtidor", "Repartidor", "Almacen"] },
+        "telefono": { "type": "string", "maxLength": 40 },
+        "activo": { "type": "boolean" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "nombre", "rol", "activo", "ownerId", "createdAt", "updatedAt"]
+    },
+    "BusinessSettings": {
+      "title": "BusinessSettings",
+      "description": "Global business settings and sequential folio counter",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "folioActual": { "type": "integer" },
+        "prefijoFolio": { "type": "string", "minLength": 1, "maxLength": 12 },
+        "empresaNombre": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "eslogan": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "telefonoEmpresa": { "type": "string", "maxLength": 40 },
+        "direccionEmpresa": { "type": "string", "maxLength": 300 },
+        "ivaPorDefecto": { "type": "number" },
+        "moneda": { "type": "string", "enum": ["MXN"] },
+        "catalogSeeded": { "type": "boolean" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "folioActual", "prefijoFolio", "empresaNombre", "eslogan", "ivaPorDefecto", "moneda", "catalogSeeded", "ownerId", "createdAt", "updatedAt"]
+    },
+    "SalesNote": {
+      "title": "SalesNote",
+      "description": "Confirmed sales note or quote",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "folio": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "folioNumero": { "type": "integer" },
+        "modalidad": { "type": "string", "enum": ["Cotización", "Nota de pedido"] },
+        "fecha": { "type": "string", "minLength": 8, "maxLength": 30 },
+        "clienteId": { "type": "string", "maxLength": 128 },
+        "clienteNombre": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "clienteTelefono": { "type": "string", "maxLength": 40 },
+        "vendedorId": { "type": "string", "maxLength": 128 },
+        "vendedorNombre": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "direccionEntrega": { "type": "string", "maxLength": 400 },
+        "observacionesGenerales": { "type": "string", "maxLength": 1000 },
+        "observacionesEntrega": { "type": "string", "maxLength": 1000 },
+        "subtotal": { "type": "number" },
+        "descuento": { "type": "number" },
+        "ivaPorcentaje": { "type": "number" },
+        "ivaMonto": { "type": "number" },
+        "total": { "type": "number" },
+        "itemsCount": { "type": "integer" },
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "pdfRef": { "type": "string", "maxLength": 300 },
+        "duplicadaDe": { "type": "string", "maxLength": 64 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdByEmail": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "folio", "folioNumero", "modalidad", "fecha", "clienteNombre", "vendedorNombre", "subtotal", "descuento", "ivaPorcentaje", "ivaMonto", "total", "itemsCount", "orderId", "ownerId", "createdByEmail", "createdAt", "updatedAt"]
+    },
+    "NoteItem": {
+      "title": "NoteItem",
+      "description": "Line item inside a sales note",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "noteId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productoId": { "type": "string", "maxLength": 128 },
+        "productoNombre": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "categoriaNombre": { "type": "string", "maxLength": 120 },
+        "calibre": { "type": "string", "maxLength": 40 },
+        "medida": { "type": "string", "maxLength": 80 },
+        "cantidad": { "type": "number" },
+        "precioUnitario": { "type": "number" },
+        "subtotal": { "type": "number" },
+        "orden": { "type": "integer" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "noteId", "productoNombre", "calibre", "medida", "cantidad", "precioUnitario", "subtotal", "orden", "ownerId", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Administrative fulfillment and payment control order",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "noteId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "folio": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "modalidad": { "type": "string", "enum": ["Cotización", "Nota de pedido"] },
+        "fecha": { "type": "string", "minLength": 8, "maxLength": 30 },
+        "clienteNombre": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "clienteTelefono": { "type": "string", "maxLength": 40 },
+        "vendedorId": { "type": "string", "maxLength": 128 },
+        "vendedorNombre": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "direccionEntrega": { "type": "string", "maxLength": 400 },
+        "estatus": { "type": "string", "enum": ["Cotización", "Pedido recibido", "Pendiente de surtir", "En preparación", "Surtido completo", "Listo para entregar", "En ruta de entrega", "Entregado", "Cancelado"] },
+        "estadoPago": { "type": "string", "enum": ["No pagado", "Anticipo recibido", "Pago parcial", "Pagado", "Crédito pendiente"] },
+        "total": { "type": "number" },
+        "totalPagado": { "type": "number" },
+        "saldoPendiente": { "type": "number" },
+        "responsableSurtidoId": { "type": "string", "maxLength": 128 },
+        "responsableSurtidoNombre": { "type": "string", "maxLength": 140 },
+        "responsableEntregaId": { "type": "string", "maxLength": 128 },
+        "responsableEntregaNombre": { "type": "string", "maxLength": 140 },
+        "fechaProgramadaEntrega": { "type": "string", "maxLength": 30 },
+        "horaEntrega": { "type": "string", "maxLength": 20 },
+        "observacionesAlmacen": { "type": "string", "maxLength": 1000 },
+        "observacionesEntrega": { "type": "string", "maxLength": 1000 },
+        "observacionesCobranza": { "type": "string", "maxLength": 1000 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "noteId", "folio", "modalidad", "fecha", "clienteNombre", "vendedorNombre", "estatus", "estadoPago", "total", "totalPagado", "saldoPendiente", "ownerId", "createdAt", "updatedAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Payment or advance payment applied to an order",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "noteId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "folio": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "monto": { "type": "number" },
+        "metodoPago": { "type": "string", "enum": ["Efectivo", "Transferencia", "Tarjeta", "Cheque", "Depósito", "Otro"] },
+        "fechaPago": { "type": "string", "minLength": 8, "maxLength": 30 },
+        "referencia": { "type": "string", "maxLength": 120 },
+        "observaciones": { "type": "string", "maxLength": 500 },
+        "registradoPor": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderId", "noteId", "folio", "monto", "metodoPago", "fechaPago", "registradoPor", "ownerId", "createdAt"]
+    },
+    "Movement": {
+      "title": "Movement",
+      "description": "Audit log of status, assignment, and payment events",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "noteId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "folio": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "tipo": { "type": "string", "enum": ["CREACION", "ESTATUS", "ASIGNACION", "PAGO", "INCIDENCIA", "EDICION"] },
+        "estatusAnterior": { "type": "string", "maxLength": 60 },
+        "estatusNuevo": { "type": "string", "maxLength": 60 },
+        "descripcion": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "usuarioNombre": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "usuarioEmail": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderId", "noteId", "folio", "tipo", "descripcion", "usuarioNombre", "usuarioEmail", "ownerId", "createdAt"]
+    },
+    "InternalObservation": {
+      "title": "InternalObservation",
+      "description": "Private admin-only internal incidents and warehouse notes (excluded from client PDF)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "noteId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "tipo": { "type": "string", "enum": ["Incidencia", "Material faltante", "Indicación almacén", "Cambio", "Problema entrega"] },
+        "mensaje": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "autorNombre": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "autorEmail": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderId", "noteId", "tipo", "mensaje", "autorNombre", "autorEmail", "ownerId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": { "schema": { "$ref": "#/entities/AdminRecord" }, "description": "Registered administrator accounts" },
+    "/users/{uid}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Authorized application user profiles" },
+    "/categories/{categoryId}": { "schema": { "$ref": "#/entities/Category" }, "description": "Product categories" },
+    "/products/{productId}": { "schema": { "$ref": "#/entities/Product" }, "description": "Steel product catalog" },
+    "/clients/{clientId}": { "schema": { "$ref": "#/entities/Client" }, "description": "Customer directory" },
+    "/sellers/{sellerId}": { "schema": { "$ref": "#/entities/Seller" }, "description": "Sales representative directory" },
+    "/employees/{employeeId}": { "schema": { "$ref": "#/entities/Employee" }, "description": "Warehouse and delivery personnel directory" },
+    "/settings/{settingId}": { "schema": { "$ref": "#/entities/BusinessSettings" }, "description": "Business settings and sequential folio counter" },
+    "/notes/{noteId}": { "schema": { "$ref": "#/entities/SalesNote" }, "description": "Sales notes and quotations" },
+    "/notes/{noteId}/items/{itemId}": { "schema": { "$ref": "#/entities/NoteItem" }, "description": "Line items belonging to a sales note" },
+    "/orders/{orderId}": { "schema": { "$ref": "#/entities/Order" }, "description": "Order fulfillment and payment tracking records" },
+    "/orders/{orderId}/payments/{paymentId}": { "schema": { "$ref": "#/entities/Payment" }, "description": "Payments and advance deposits linked to an order" },
+    "/orders/{orderId}/movements/{movementId}": { "schema": { "$ref": "#/entities/Movement" }, "description": "Audit log of status changes and actions on an order" },
+    "/orders/{orderId}/internalNotes/{internalId}": { "schema": { "$ref": "#/entities/InternalObservation" }, "description": "Private admin-only internal observations excluded from customer PDFs" }
+  }
+}

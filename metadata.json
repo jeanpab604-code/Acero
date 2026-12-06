@@ -1,0 +1,6 @@
+{
+  "name": "ACERO VENTAS",
+  "description": "Sistema Integral de Ventas, Cotizaciones y Control de Pedidos — Acero que construye confianza.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
